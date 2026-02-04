@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOMERCE PERU - Tienda Online Peruana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #1d3557;
+            --light-color: #f1faee;
+            --accent-color: #a8dadc;
+            --dark-color: #1d3557;
+            --text-color: #333;
+            --border-color: #ddd;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--primary-color);
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+        
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1rem;
+            padding-left: 45px;
+        }
+        
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .admin-btn {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .admin-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Navegación */
+        nav {
+            background-color: var(--dark-color);
+            padding: 10px 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .categories {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary-color);
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .whatsapp-btn, .yape-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        
+        .yape-btn {
+            background-color: #6fd64b;
+        }
+        
+        .whatsapp-btn:hover, .yape-btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(29, 53, 87, 0.8), rgba(29, 53, 87, 0.9)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Productos */
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 15px;
+            
+        }
+        
+        .product-title {
+            font-size: 1.0rem;
+            margin-bottom: 10px;
+            height: 80px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--primary-color);
+        }
+        
+        /* Carrito de Compras */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: none;
+            justify-content: flex-end;
+        }
+        
+        .cart-sidebar {
+            background-color: white;
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            padding: 25px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        
+        .cart-items {
+            margin-bottom: 25px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .quantity-btn {
+            background-color: var(--border-color);
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-top: 15px;
+            border-top: 2px solid var(--border-color);
+        }
+        
+        .cart-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .checkout-btn, .clear-cart-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .checkout-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .clear-cart-btn {
+            background-color: var(--border-color);
+            color: var(--text-color);
+        }
+        
+        .checkout-btn:hover, .clear-cart-btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* Panel de Administración - Compras */
+        .admin-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .admin-panel {
+            background-color: white;
+            width: 90%;
+            max-width: 1000px;
+            height: 80%;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .close-admin {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        
+        .admin-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .sales-table th, .sales-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .sales-table th {
+            background-color: var(--secondary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .sales-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .sale-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .no-sales {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .login-admin {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .login-admin h2 {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .login-admin input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .login-admin button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        
+        .login-admin button:hover {
+            opacity: 0.9;
+        }
+        
+        /* Métodos de pago */
+        .payment-methods {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .payment-methods h2 {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+        
+        .payment-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+            max-width: 300px;
+        }
+        
+        .payment-icon {
+            font-size: 3rem;
+        }
+        
+        .whatsapp-payment .payment-icon {
+            color: #25D366;
+        }
+        
+        .yape-payment .payment-icon {
+            color: #6fd64b;
+        }
+        
+        .qr-code-container {
+            margin-top: 150px;
+            text-align: center;
+        }
+        
+        .qr-code {
+            width: 400px;
+            height: 600px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            padding: 10px;
+            background-color: white;
+            margin: 0 auto 10px;
+        }
+        
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .yape-details {
+            margin-top: 10px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #6fd64b;
+        }
+        
+        .yape-details p {
+            margin: 5px 0;
+            font-weight: 600;
+        }
+        
+        .contact-details {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-container {
+                max-width: 100%;
+                margin: 10px 0;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .payment-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .sales-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cart-sidebar {
+                max-width: 100%;
+            }
+            
+            .qr-code {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .admin-panel {
+                width: 95%;
+                height: 90%;
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .categories {
+                justify-content: center;
+            }
+            
+            .qr-code {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .sales-table th, .sales-table td {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <h1>ECOMERCE <span>PERU</span></h1>
+            </div>
+            
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Buscar productos...">
+            </div>
+            
+            <div style="display: flex; align-items: center;">
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <button class="admin-btn" id="adminBtn">
+                    <i class="fas fa-chart-line"></i> Compras
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navegación -->
+    <nav>
+        <div class="container nav-container">
+            <div class="categories">
+                <button class="category-btn active" data-category="all">Todos los productos</button>
+                <button class="category-btn" data-category="tecnologia">Tecnología</button>
+                <button class="category-btn" data-category="ropa">Ropa</button>
+                <button class="category-btn" data-category="hogar">Hogar</button>
+                <button class="category-btn" data-category="deportes">Deportes</button>
+            </div>
+            
+            <div class="contact-info">
+                <button class="whatsapp-btn" id="whatsappHeaderBtn">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp
+                </button>
+                <button class="yape-btn" id="yapeHeaderBtn">
+                    <i class="fas fa-mobile-alt"></i>
+                    Yape
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Los mejores productos peruanos a tu alcance</h1>
+            <p>Compra de forma segura con Yape y WhatsApp. Envíos a todo el Perú.</p>
+        </div>
+    </section>
+    
+    <!-- Productos -->
+    <main class="container">
+        <div class="products-container" id="productsContainer">
+            <!-- Los productos se cargarán aquí con JavaScript -->
+        </div>
+        
+        <!-- Métodos de pago -->
+        <section class="payment-methods">
+            <h2>Métodos de Pago</h2>
+            <div class="payment-options">
+                <div class="payment-option whatsapp-payment">
+                    <i class="fab fa-whatsapp payment-icon"></i>
+                    <h3>Paga con WhatsApp</h3>
+                    <p>Escanea el código QR o envíanos un mensaje al siguiente número para confirmar tu compra.</p>
+                    
+                    <div class="contact-details">
+                        <p><i class="fab fa-whatsapp"></i> WhatsApp: <strong>989 501 139</strong></p>
+                        <p>Horario de atención: Lunes a Sábado 9:00 AM - 8:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="payment-option yape-payment">
+                    <i class="fas fa-mobile-alt payment-icon"></i>
+                    <h3>Paga con Yape</h3>
+                    <p>Yapea al siguiente número con tu nombre y el número de pedido.</p>
+                    
+                    <div class="qr-code-container">
+                        <div class="qr-code">
+                            <img src="qryape.jpeg" alt="Código QR para Yape">
+                        </div>
+                        <p>Escanea este código QR con Yape</p>
+                    </div>
+                    
+                    <div class="yape-details">
+                        <p><i class="fas fa-mobile-alt"></i> Número Yape: <strong>990 438 340</strong></p>
+                        <p><i class="fas fa-user"></i> Nombre: <strong>Bladimiro Car</strong></p>
+                        <p><i class="fas fa-info-circle"></i> Incluye tu nombre en el mensaje de Yape</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Carrito de Compras -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Tu Carrito de Compras</h2>
+                <button class="close-cart" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Los productos del carrito se cargarán aquí -->
+            </div>
+            
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">S/ 0.00</span>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="checkout-btn" id="checkoutBtn">Proceder al Pago</button>
+                <button class="clear-cart-btn" id="clearCartBtn">Vaciar Carrito</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Panel de Administración - Compras -->
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h2>Panel de Administración - Compras Realizadas</h2>
+                <button class="close-admin" id="closeAdmin">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="admin-content" id="adminContent">
+                <!-- Contenido del panel de administración se cargará aquí -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div class="footer-logo">ECOMERCE <span>PERU</span></div>
+                    <p>Tu tienda online de confianza con productos 100% peruanos. Calidad garantizada.</p>
+                    <div class="contact-details" style="margin-top: 15px;">
+                        <p><i class="fab fa-whatsapp"></i> WhatsApp: 989 501 139</p>
+                        <p><i class="fas fa-mobile-alt"></i> Yape: 990 438 340</p>
+                        <p><i class="fas fa-user"></i> Titular: Bladimiro Car</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categorías</h3>
+                    <ul>
+                        <li><a href="#" data-category="tecnologia">Tecnología</a></li>
+                        <li><a href="#" data-category="ropa">Ropa y Moda</a></li>
+                        <li><a href="#" data-category="hogar">Hogar y Cocina</a></li>
+                        <li><a href="#" data-category="deportes">Deportes y Aire Libre</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> Teléfono: 989 501 139</li>
+                        <li><i class="fab fa-whatsapp"></i> WhatsApp: 989 501 139</li>
+                        <li><i class="fas fa-mobile-alt"></i> Yape: 990 438 340</li>
+                        <li><i class="fas fa-envelope"></i> info@ecommerceperu.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Lima, Perú</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 ECOMERCE PERU. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Datos de productos
+        const products = [
+            
+              {
+                id: 1,
+                name: "Arduino uno",
+                price: 20.00,
+                image: "arduino.jpeg",
+                image: "arduino2.jpeg",
+                category: "tecnologia"
+            },
+            
+           
+            {
+                id: 2,
+                name: "Mini Parlante modelo YST-1022",
+                price: 20.90,
+                image: "miniparlante.jpeg",
+                category: "tecnologia"
+            },
+        
+
+             {
+                id: 3,
+                name: "Usb parlante  Digital Subwoofer",
+                price: 30.00,
+                image: "parlanteSubwoofer.jpeg",
+                category: "tecnologia"
+            },
+
+           {
+                id: 4,
+                name: "Usb parlante Digital Multimedia Wooden Speaquer cun control de volumen",
+                price: 32.00,
+                image: "parlanteMultimedia.jpeg",
+                category: "tecnologia"
+            },
+
+             {
+                id: 5,
+                name: "Wireless speaker, parlante inalambrico de 4 puldadas con USB y bluetooth ",
+                price: 30.00,
+                image: "parlanteInalambrico.jpeg",
+                category: "tecnologia"
+            },
+            
+
+
+ {
+                id: 6,
+                name: "USb Web Cam para PC ",
+                price: 28.00,
+                image: "webCam.jpeg",
+                category: "tecnologia"
+            },
+
+             {
+                id: 7,
+                name: "Mouse Luminico USB  M12 ",
+                price: 15.00,
+                image: "mouse.jpeg",
+                category: "tecnologia"
+            },
+
+             {
+                id: 8,
+                name: "Cable nicrousb v8 de carga rapida ",
+                price: 5.00,
+                image: "cableV8.jpeg",
+                category: "tecnologia"
+
+            },
+
+            {
+                id: 9,
+                name: "Teclado Ejecutivo ",
+                price: 20.00,
+                image: "tecladoEjecutivo.jpeg",
+                category: "tecnologia"
+
+            },
+
+             {
+                id: 10,
+                name: "Audifonos con su protector para guardarlos PRIME ",
+                price: 15.00,
+                image: "audifonoPrime.jpeg",
+                category: "tecnologia"
+
+            },
+
+             {
+                id: 11,
+                name: "adaptador USB a Internet alambrico ",
+                price: 15.00,
+                image: "adaptadorUsbAinternet.jpeg",
+                category: "tecnologia"
+
+            },
+
+
+        ];
+
+        // Carrito de compras
+        let cart = [];
+        let cartCount = 0;
+        let cartTotal = 0;
+        
+        // Sistema de compras (ventas)
+        let sales = [];
+        let saleIdCounter = 1;
+        const ADMIN_PASSWORD = "admin1987"; // Clave para acceder al panel de administración
+
+        // Elementos DOM
+        const productsContainer = document.getElementById('productsContainer');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotalElement = document.getElementById('cartTotal');
+        const cartCountElement = document.querySelector('.cart-count');
+        const searchInput = document.getElementById('searchInput');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const clearCartBtn = document.getElementById('clearCartBtn');
+        const footerCategoryLinks = document.querySelectorAll('.footer-section a[data-category]');
+        const whatsappHeaderBtn = document.getElementById('whatsappHeaderBtn');
+        const yapeHeaderBtn = document.getElementById('yapeHeaderBtn');
+        const adminBtn = document.getElementById('adminBtn');
+        const adminOverlay = document.getElementById('adminOverlay');
+        const closeAdmin = document.getElementById('closeAdmin');
+        const adminContent = document.getElementById('adminContent');
+
+        // Información de contacto actualizada
+        const whatsappNumber = "989501139";
+        const yapeNumber = "990438340";
+        const yapeName = "Bladimiro Car";
+
+        // Inicializar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts(products);
+            updateCart();
+            
+            // Cargar carrito desde localStorage si existe
+            const savedCart = localStorage.getItem('ecommercePeruCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCart();
+            }
+            
+            // Cargar ventas desde localStorage si existen
+            const savedSales = localStorage.getItem('ecommercePeruSales');
+            if (savedSales) {
+                sales = JSON.parse(savedSales);
+                // Encontrar el ID más alto para continuar la numeración
+                if (sales.length > 0) {
+                    saleIdCounter = Math.max(...sales.map(sale => sale.id)) + 1;
+                }
+            }
+        });
+
+        // Renderizar productos
+        function renderProducts(productsArray) {
+            productsContainer.innerHTML = '';
+            
+            productsArray.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">S/ ${product.price.toFixed(2)}</p>
+                        <button class="add-to-cart" data-id="${product.id}">Añadir al Carrito</button>
+                    </div>
+                `;
+                productsContainer.appendChild(productCard);
+            });
+            
+            // Añadir event listeners a los botones de añadir al carrito
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Añadir producto al carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                // Verificar si el producto ya está en el carrito
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        ...product,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                saveCartToLocalStorage();
+                
+                // Mostrar confirmación
+                showNotification(`¡${product.name} añadido al carrito!`);
+            }
+        }
+
+        // Mostrar notificación
+        function showNotification(message) {
+            // Crear elemento de notificación
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: var(--secondary-color);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: var(--shadow);
+                z-index: 3000;
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Eliminar notificación después de 3 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+            
+            // Añadir estilos de animación si no existen
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Actualizar carrito
+        function updateCart() {
+            // Actualizar contador
+            cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCountElement.textContent = cartCount;
+            
+            // Actualizar total
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            cartTotalElement.textContent = `S/ ${cartTotal.toFixed(2)}`;
+            
+            // Renderizar items del carrito
+            renderCartItems();
+        }
+
+        // Renderizar items del carrito
+        function renderCartItems() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Tu carrito está vacío</p>';
+                return;
+            }
+            
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-title">${item.name}</h4>
+                        <p class="cart-item-price">S/ ${item.price.toFixed(2)}</p>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease-quantity" data-id="${item.id}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn increase-quantity" data-id="${item.id}">+</button>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}">Eliminar</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Añadir event listeners a los botones del carrito
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(productId, -1);
+                });
+            });
+            
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(productId, 1);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(productId);
+                });
+            });
+        }
+
+        // Actualizar cantidad de un producto en el carrito
+        function updateQuantity(productId, change) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                // Si la cantidad es 0 o menos, eliminar el producto
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                updateCart();
+                saveCartToLocalStorage();
+            }
+        }
+
+        // Eliminar producto del carrito
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            saveCartToLocalStorage();
+        }
+
+        // Guardar carrito en localStorage
+        function saveCartToLocalStorage() {
+            localStorage.setItem('ecommercePeruCart', JSON.stringify(cart));
+        }
+
+        // Guardar ventas en localStorage
+        function saveSalesToLocalStorage() {
+            localStorage.setItem('ecommercePeruSales', JSON.stringify(sales));
+        }
+
+        // Filtrar productos por categoría
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Quitar clase active de todos los botones
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Añadir clase active al botón clickeado
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                filterProducts(category);
+            });
+        });
+
+        // Filtrar productos
+        function filterProducts(category) {
+            let filteredProducts;
+            
+            if (category === 'all') {
+                filteredProducts = products;
+            } else {
+                filteredProducts = products.filter(product => product.category === category);
+            }
+            
+            renderProducts(filteredProducts);
+        }
+
+        // Búsqueda de productos
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            if (searchTerm.length > 0) {
+                const filteredProducts = products.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm)
+                );
+                renderProducts(filteredProducts);
+            } else {
+                // Mostrar productos de la categoría activa
+                const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+                filterProducts(activeCategory);
+            }
+        });
+
+        // Abrir carrito
+        cartIcon.addEventListener('click', function() {
+            cartOverlay.style.display = 'flex';
+        });
+
+        // Cerrar carrito
+        closeCart.addEventListener('click', function() {
+            cartOverlay.style.display = 'none';
+        });
+
+        // Cerrar carrito haciendo clic fuera de él
+        cartOverlay.addEventListener('click', function(e) {
+            if (e.target === cartOverlay) {
+                cartOverlay.style.display = 'none';
+            }
+        });
+
+        // Vaciar carrito
+        clearCartBtn.addEventListener('click', function() {
+            if (confirm('¿Estás seguro de que quieres vaciar el carrito?')) {
+                cart = [];
+                updateCart();
+                saveCartToLocalStorage();
+            }
+        });
+
+        // Proceder al pago
+        checkoutBtn.addEventListener('click', function() {
+            if (cart.length === 0) {
+                showNotification('Tu carrito está vacío. Añade productos antes de proceder al pago.');
+                return;
+            }
+            
+            // Generar resumen del pedido
+            let orderSummary = "¡Hola! Quiero realizar la siguiente compra en ECOMERCE PERU:\n\n";
+            cart.forEach(item => {
+                orderSummary += `${item.quantity}x ${item.name} - S/ ${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+            orderSummary += `\nTotal: S/ ${cartTotal.toFixed(2)}\n\n`;
+            orderSummary += "Mi información de contacto:\n";
+            
+            // Pedir información del cliente
+            const name = prompt("Por favor, ingresa tu nombre completo:");
+            if (!name) {
+                showNotification('Proceso cancelado. Debes ingresar tu nombre para continuar.');
+                return;
+            }
+            
+            const address = prompt("Por favor, ingresa tu dirección de envío:");
+            if (!address) {
+                showNotification('Proceso cancelado. Debes ingresar tu dirección para continuar.');
+                return;
+            }
+            
+            const phone = prompt("Por favor, ingresa tu número de teléfono:");
+            if (!phone) {
+                showNotification('Proceso cancelado. Debes ingresar tu teléfono para continuar.');
+                return;
+            }
+            
+            // Crear objeto de venta
+            const sale = {
+                id: saleIdCounter++,
+                customerName: name,
+                customerAddress: address,
+                customerPhone: phone,
+                date: new Date().toLocaleString('es-PE'),
+                items: [...cart], // Copia del carrito
+                total: cartTotal,
+                status: 'pending', // pending, completed, cancelled
+                paymentMethod: ''
+            };
+            
+            // Mostrar opciones de pago
+            const paymentMethod = confirm(`¿Cómo prefieres pagar?\n\nClick en Aceptar para pagar con WhatsApp\nClick en Cancelar para pagar con Yape\n\nWhatsApp: ${whatsappNumber}\nYape: ${yapeNumber}\nTitular: ${yapeName}`);
+            
+            if (paymentMethod) {
+                // Pagar con WhatsApp
+                sale.paymentMethod = 'whatsapp';
+                orderSummary += `Nombre: ${name}\n`;
+                orderSummary += `Dirección: ${address}\n`;
+                orderSummary += `Teléfono: ${phone}\n\n`;
+                orderSummary += "¿Podrían confirmarme la disponibilidad y el total a pagar?";
+                
+                // Codificar el mensaje para URL de WhatsApp
+                const encodedMessage = encodeURIComponent(orderSummary);
+                const whatsappUrl = `https://wa.me/51${whatsappNumber}?text=${encodedMessage}`;
+                
+                window.open(whatsappUrl, '_blank');
+                showNotification(`Redirigiendo a WhatsApp (${whatsappNumber}) para confirmar tu pedido.`);
+            } else {
+                // Pagar con Yape
+                sale.paymentMethod = 'yape';
+                const yapeMessage = `Puedes pagar con Yape al número ${yapeNumber}\n\nTitular: ${yapeName}\n\nRecuerda incluir tu nombre (${name}) en el mensaje de Yape para identificar tu pago.\n\nTotal a pagar: S/ ${cartTotal.toFixed(2)}`;
+                alert(yapeMessage);
+                showNotification(`Puedes pagar con Yape al ${yapeNumber}. No olvides incluir tu nombre en el mensaje.`);
+            }
+            
+            // Guardar la venta
+            sales.push(sale);
+            saveSalesToLocalStorage();
+            
+            // Vaciar carrito después de proceder al pago
+            cart = [];
+            updateCart();
+            saveCartToLocalStorage();
+            cartOverlay.style.display = 'none';
+            
+            showNotification('¡Compra registrada exitosamente! Revisa tu WhatsApp o sigue las instrucciones para pagar con Yape.');
+        });
+
+        // Abrir panel de administración
+        adminBtn.addEventListener('click', function() {
+            showAdminLogin();
+        });
+
+        // Cerrar panel de administración
+        closeAdmin.addEventListener('click', function() {
+            adminOverlay.style.display = 'none';
+        });
+
+        // Cerrar panel de administración haciendo clic fuera de él
+        adminOverlay.addEventListener('click', function(e) {
+            if (e.target === adminOverlay) {
+                adminOverlay.style.display = 'none';
+            }
+        });
+
+        // Mostrar login de administración
+        function showAdminLogin() {
+            adminContent.innerHTML = `
+                <div class="login-admin">
+                    <h2>Acceso al Panel de Compras</h2>
+                    <p>Ingresa la clave de administrador para ver las compras realizadas:</p>
+                    <input type="password" id="adminPassword" placeholder="Clave de administración">
+                    <button id="loginAdminBtn">Acceder</button>
+                    <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">Nota: Esta función es solo para administradores del sitio.</p>
+                </div>
+            `;
+            
+            adminOverlay.style.display = 'flex';
+            
+            // Añadir event listener al botón de login
+            document.getElementById('loginAdminBtn').addEventListener('click', function() {
+                const password = document.getElementById('adminPassword').value;
+                
+                if (password === ADMIN_PASSWORD) {
+                    showSalesPanel();
+                } else {
+                    alert('Clave incorrecta. Intenta nuevamente.');
+                }
+            });
+            
+            // Permitir login con Enter
+            document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('loginAdminBtn').click();
+                }
+            });
+        }
+
+        // Mostrar panel de ventas
+        function showSalesPanel() {
+            let html = `
+                <h3>Compras Registradas: ${sales.length}</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <button id="refreshSalesBtn" style="padding: 8px 15px; background-color: var(--accent-color); border: none; border-radius: 5px; cursor: pointer;">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </button>
+                    <div>
+                        <span style="margin-right: 10px;">
+                            <span class="sale-status status-pending">Pendiente</span>: ${sales.filter(s => s.status === 'pending').length}
+                        </span>
+                        <span style="margin-right: 10px;">
+                            <span class="sale-status status-completed">Completado</span>: ${sales.filter(s => s.status === 'completed').length}
+                        </span>
+                        <span>
+                            <span class="sale-status status-cancelled">Cancelado</span>: ${sales.filter(s => s.status === 'cancelled').length}
+                        </span>
+                    </div>
+                </div>
+            `;
+            
+            if (sales.length === 0) {
+                html += `
+                    <div class="no-sales">
+                        <i class="fas fa-shopping-cart" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+                        <h3>No hay compras registradas</h3>
+                        <p>Las compras realizadas por los clientes aparecerán aquí.</p>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <table class="sales-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Fecha</th>
+                                <th>Cliente</th>
+                                <th>Productos</th>
+                                <th>Total</th>
+                                <th>Pago</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                // Ordenar ventas por fecha (más reciente primero)
+                const sortedSales = [...sales].sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                sortedSales.forEach(sale => {
+                    // Contar productos
+                    const productCount = sale.items.reduce((total, item) => total + item.quantity, 0);
+                    
+                    // Formatear método de pago
+                    const paymentMethodText = sale.paymentMethod === 'whatsapp' ? 'WhatsApp' : 'Yape';
+                    
+                    // Determinar clase de estado
+                    let statusClass = 'status-pending';
+                    if (sale.status === 'completed') statusClass = 'status-completed';
+                    if (sale.status === 'cancelled') statusClass = 'status-cancelled';
+                    
+                    html += `
+                        <tr>
+                            <td>#${sale.id}</td>
+                            <td>${sale.date}</td>
+                            <td>
+                                <strong>${sale.customerName}</strong><br>
+                                <small>${sale.customerPhone}</small><br>
+                                <small style="color: #666;">${sale.customerAddress}</small>
+                            </td>
+                            <td>${productCount} producto(s)</td>
+                            <td>S/ ${sale.total.toFixed(2)}</td>
+                            <td>${paymentMethodText}</td>
+                            <td><span class="sale-status ${statusClass}">${sale.status === 'pending' ? 'Pendiente' : sale.status === 'completed' ? 'Completado' : 'Cancelado'}</span></td>
+                            <td>
+                                <button class="view-sale-btn" data-id="${sale.id}" style="padding: 5px 10px; margin-right: 5px; background-color: var(--accent-color); border: none; border-radius: 3px; cursor: pointer;">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="complete-sale-btn" data-id="${sale.id}" style="padding: 5px 10px; margin-right: 5px; background-color: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer;">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="cancel-sale-btn" data-id="${sale.id}" style="padding: 5px 10px; background-color: #dc3545; color: white; border: none; border-radius: 3px; cursor: pointer;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `
+                        </tbody>
+                    </table>
+                `;
+            }
+            
+            adminContent.innerHTML = html;
+            
+            // Añadir event listeners a los botones
+            document.getElementById('refreshSalesBtn')?.addEventListener('click', showSalesPanel);
+            
+            document.querySelectorAll('.view-sale-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const saleId = parseInt(this.getAttribute('data-id'));
+                    viewSaleDetails(saleId);
+                });
+            });
+            
+            document.querySelectorAll('.complete-sale-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const saleId = parseInt(this.getAttribute('data-id'));
+                    updateSaleStatus(saleId, 'completed');
+                });
+            });
+            
+            document.querySelectorAll('.cancel-sale-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const saleId = parseInt(this.getAttribute('data-id'));
+                    updateSaleStatus(saleId, 'cancelled');
+                });
+            });
+        }
+
+        // Ver detalles de una venta
+        function viewSaleDetails(saleId) {
+            const sale = sales.find(s => s.id === saleId);
+            
+            if (!sale) return;
+            
+            let itemsHtml = '';
+            sale.items.forEach(item => {
+                itemsHtml += `
+                    <div style="display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee;">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>Cantidad: ${item.quantity} x S/ ${item.price.toFixed(2)}</small>
+                        </div>
+                        <div>S/ ${(item.price * item.quantity).toFixed(2)}</div>
+                    </div>
+                `;
+            });
+            
+            const statusText = sale.status === 'pending' ? 'Pendiente' : sale.status === 'completed' ? 'Completado' : 'Cancelado';
+            const paymentMethodText = sale.paymentMethod === 'whatsapp' ? 'WhatsApp' : 'Yape';
+            
+            const detailsHtml = `
+                <div style="background-color: #f8f9fa; padding: 20px; border-radius: 5px;">
+                    <button id="backToSalesBtn" style="margin-bottom: 15px; padding: 8px 15px; background-color: var(--border-color); border: none; border-radius: 5px; cursor: pointer;">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </button>
+                    
+                    <h3>Detalles de Compra #${sale.id}</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                        <div>
+                            <h4>Información del Cliente</h4>
+                            <p><strong>Nombre:</strong> ${sale.customerName}</p>
+                            <p><strong>Teléfono:</strong> ${sale.customerPhone}</p>
+                            <p><strong>Dirección:</strong> ${sale.customerAddress}</p>
+                            <p><strong>Fecha:</strong> ${sale.date}</p>
+                        </div>
+                        
+                        <div>
+                            <h4>Información de Pago</h4>
+                            <p><strong>Método:</strong> ${paymentMethodText}</p>
+                            <p><strong>Estado:</strong> <span class="sale-status ${sale.status === 'pending' ? 'status-pending' : sale.status === 'completed' ? 'status-completed' : 'status-cancelled'}">${statusText}</span></p>
+                            <p><strong>Total:</strong> S/ ${sale.total.toFixed(2)}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4>Productos Comprados</h4>
+                        ${itemsHtml}
+                    </div>
+                </div>
+            `;
+            
+            adminContent.innerHTML = detailsHtml;
+            
+            document.getElementById('backToSalesBtn').addEventListener('click', showSalesPanel);
+        }
+
+        // Actualizar estado de una venta
+        function updateSaleStatus(saleId, newStatus) {
+            const saleIndex = sales.findIndex(s => s.id === saleId);
+            
+            if (saleIndex !== -1) {
+                const sale = sales[saleIndex];
+                const oldStatus = sale.status;
+                sale.status = newStatus;
+                
+                // Guardar cambios
+                saveSalesToLocalStorage();
+                
+                // Mostrar confirmación
+                showNotification(`Estado de compra #${saleId} cambiado de ${oldStatus} a ${newStatus}`);
+                
+                // Actualizar panel
+                showSalesPanel();
+            }
+        }
+
+        // Filtrar productos desde enlaces del footer
+        footerCategoryLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = this.getAttribute('data-category');
+                
+                // Actualizar botones de categoría activa
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                document.querySelector(`.category-btn[data-category="${category}"]`).classList.add('active');
+                
+                filterProducts(category);
+                
+                // Desplazar hacia arriba para ver los productos
+                window.scrollTo({
+                    top: 300,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Botones de WhatsApp y Yape en el header
+        whatsappHeaderBtn.addEventListener('click', function() {
+            const message = encodeURIComponent("¡Hola! Me gustaría hacer una consulta sobre sus productos.");
+            window.open(`https://wa.me/51${whatsappNumber}?text=${message}`, '_blank');
+        });
+
+        yapeHeaderBtn.addEventListener('click', function() {
+            const yapeInfo = `Para pagar con Yape:\n\nNúmero: ${yapeNumber}\nTitular: ${yapeName}\n\nNo olvides incluir tu nombre en el mensaje de Yape para identificar tu pago.`;
+            alert(yapeInfo);
+        });
+    </script>
+</body>
+</html>
